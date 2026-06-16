@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Veeragowriprasath S — UI/UX Designer & Support Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0b0b0f; --bg2: #111118; --bg3: #18181f; --surface: #1e1e28;
+    --border: rgba(255,255,255,0.07); --border-hover: rgba(255,255,255,0.16);
+    --text: #f0ede6; --muted: #7c7b8a;
+    --accent: #c8f06e; --accent2: #6eaaf0; --accent3: #f06ec8;
+    --tag-bg: rgba(200,240,110,0.1); --tag-color: #c8f06e;
+    --font-display: 'Syne', sans-serif; --font-body: 'Lora', serif; --font-mono: 'DM Mono', monospace;
+    --radius: 12px; --radius-sm: 6px;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; overflow-x: hidden; cursor: none; }
+  .cursor { position: fixed; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width 0.2s, height 0.2s; mix-blend-mode: difference; }
+  .cursor.expand { width: 36px; height: 36px; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 3rem; background: rgba(11,11,15,0.88); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 1rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 3rem 5rem; position: relative; overflow: hidden; }
+  .hero-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; }
+  .hero-glow { position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(200,240,110,0.07) 0%, transparent 65%); top: -200px; right: -200px; pointer-events: none; }
+  .hero-status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.6s ease forwards 0.2s; }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero-name { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 7rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.04em; color: var(--text); opacity: 0; animation: fadeUp 0.7s ease forwards 0.35s; }
+  .hero-name em { font-style: normal; color: transparent; -webkit-text-stroke: 1px rgba(200,240,110,0.55); }
+  .hero-tagline { font-family: var(--font-body); font-style: italic; font-size: 1.15rem; color: var(--muted); max-width: 520px; margin-top: 1.5rem; opacity: 0; animation: fadeUp 0.7s ease forwards 0.5s; }
+  .hero-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1.2rem; opacity: 0; animation: fadeUp 0.7s ease forwards 0.6s; }
+  .hero-pill { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.05em; padding: 4px 12px; border: 1px solid var(--border-hover); border-radius: 99px; color: var(--muted); }
+  .hero-cta-row { display: flex; gap: 1rem; align-items: center; margin-top: 2rem; opacity: 0; animation: fadeUp 0.7s ease forwards 0.72s; }
+  .btn-primary { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em; padding: 0.75rem 1.75rem; background: var(--accent); color: #0b0b0f; border: none; border-radius: 99px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,240,110,0.28); }
+  .btn-ghost { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em; padding: 0.75rem 1.75rem; background: transparent; color: var(--muted); border: 1px solid var(--border-hover); border-radius: 99px; text-decoration: none; transition: color 0.2s, border-color 0.2s; }
+  .btn-ghost:hover { color: var(--text); border-color: var(--text); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+  section { padding: 6rem 3rem; }
+  .section-eyebrow { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.75rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1rem; }
+  .section-desc { color: var(--muted); font-size: 1rem; max-width: 540px; font-style: italic; margin-bottom: 3rem; }
+  #about { background: var(--bg2); }
+  .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.8; }
+  .about-text p strong { color: var(--text); font-family: var(--font-display); font-weight: 600; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .skill-chip { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); transition: border-color 0.2s, color 0.2s; }
+  .skill-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .skill-chip .chip-label { display: block; color: var(--text); font-size: 0.78rem; margin-bottom: 2px; }
+  .achievements-strip { display: flex; flex-direction: column; gap: 10px; margin-top: 2rem; }
+  .ach-item { display: flex; align-items: flex-start; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; }
+  .ach-icon { font-size: 1rem; margin-top: 2px; flex-shrink: 0; }
+  .ach-text { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+  .ach-text strong { color: var(--text); }
+  #design { background: var(--bg); }
+  .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color 0.25s, transform 0.25s; }
+  .project-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+  .card-thumb { width: 100%; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; position: relative; }
+  .thumb-1 { background: linear-gradient(135deg,#1a1a2e,#0f3460); }
+  .thumb-2 { background: linear-gradient(135deg,#2d1b4e,#11001c); }
+  .thumb-3 { background: linear-gradient(135deg,#1a2a1a,#0d1f0d); }
+  .thumb-4 { background: linear-gradient(135deg,#2e1a1a,#1f0d0d); }
+  .thumb-5 { background: linear-gradient(135deg,#1a1e2e,#0d1020); }
+  .thumb-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .thumb-icon { font-size: 2rem; }
+  .thumb-tool { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.5); }
+  .card-body { padding: 1.1rem; }
+  .card-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .tag { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 99px; background: var(--tag-bg); color: var(--tag-color); }
+  .tag-blue { background: rgba(110,170,240,0.1); color: var(--accent2); }
+  .tag-pink { background: rgba(240,110,200,0.1); color: var(--accent3); }
+  .card-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; margin-bottom: 5px; }
+  .card-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+  #experience { background: var(--bg2); }
+  .exp-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .exp-col-label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; }
+  .exp-col-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .exp-item { position: relative; padding-left: 1.5rem; padding-bottom: 2.5rem; }
+  .exp-item:not(:last-child)::before { content: ''; position: absolute; left: 6px; top: 14px; bottom: 0; width: 1px; background: var(--border); }
+  .exp-dot { position: absolute; left: 0; top: 5px; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--accent2); background: var(--bg2); }
+  .exp-dot.current { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200,240,110,0.15); }
+  .exp-dot.edu { border-color: var(--accent3); }
+  .exp-period { font-family: var(--font-mono); font-size: 0.67rem; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 4px; }
+  .exp-role { font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; margin-bottom: 2px; }
+  .exp-org { font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent2); margin-bottom: 8px; }
+  .exp-org.current-org { color: var(--accent); }
+  .exp-org.edu-org { color: var(--accent3); }
+  .exp-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+  .exp-bullets { list-style: none; margin-top: 6px; display: flex; flex-direction: column; gap: 5px; }
+  .exp-bullets li { font-size: 0.82rem; color: var(--muted); line-height: 1.5; padding-left: 14px; position: relative; }
+  .exp-bullets li::before { content: '->'; position: absolute; left: 0; color: var(--accent2); font-size: 0.65rem; top: 4px; }
+  .exp-bullets li.cb::before { color: var(--accent); }
+  .badge-inline { display: inline-block; margin-top: 8px; font-family: var(--font-mono); font-size: 0.68rem; padding: 3px 10px; border-radius: 99px; background: rgba(200,240,110,0.1); color: var(--accent); border: 1px solid rgba(200,240,110,0.2); }
+  .badge-pink { background: rgba(240,110,200,0.1); color: var(--accent3); border-color: rgba(240,110,200,0.2); }
+  #projects { background: var(--bg); }
+  .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .proj-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; border-left: 3px solid var(--accent2); transition: border-color 0.2s, transform 0.2s; }
+  .proj-card:hover { border-color: var(--border-hover); border-left-color: var(--accent); transform: translateY(-3px); }
+  .proj-date { font-family: var(--font-mono); font-size: 0.67rem; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.06em; }
+  .proj-title { font-family: var(--font-display); font-weight: 600; font-size: 1rem; margin-bottom: 6px; }
+  .proj-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+  #ai { background: var(--bg2); }
+  .tools-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .tool-card { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem; transition: border-color 0.2s; }
+  .tool-card:hover { border-color: var(--accent2); }
+  .tool-name { font-family: var(--font-display); font-weight: 600; font-size: 0.92rem; margin-bottom: 3px; }
+  .tool-use { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); margin-bottom: 10px; }
+  .tool-bar-bg { background: var(--border); border-radius: 99px; height: 3px; margin-bottom: 4px; }
+  .tool-bar-fill { height: 3px; border-radius: 99px; background: var(--accent2); }
+  .tool-score { font-family: var(--font-mono); font-size: 0.63rem; color: var(--muted); text-align: right; }
+  #support { background: var(--bg); }
+  .support-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .ticket-flow { display: flex; flex-direction: column; }
+  .ticket-step { display: flex; gap: 1rem; align-items: flex-start; position: relative; }
+  .ticket-step:not(:last-child)::after { content: ''; position: absolute; left: 16px; top: 38px; width: 1px; height: 100%; background: var(--border); }
+  .step-circle { width: 33px; height: 33px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.68rem; border: 1px solid var(--border); background: var(--surface); color: var(--muted); position: relative; z-index: 1; }
+  .step-circle.active { border-color: var(--accent3); color: var(--accent3); background: rgba(240,110,200,0.1); }
+  .step-body { padding-bottom: 2rem; }
+  .step-title { font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+  .step-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+  .support-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+  .stat-value { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; letter-spacing: -0.04em; color: var(--accent); }
+  .stat-label { font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); letter-spacing: 0.06em; margin-top: 2px; }
+  .stat-desc { font-size: 0.78rem; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+  #contact { background: var(--bg2); text-align: center; }
+  .contact-inner { max-width: 580px; margin: 0 auto; }
+  .contact-links { display: flex; gap: 10px; justify-content: center; margin-top: 2rem; flex-wrap: wrap; }
+  .contact-link { display: flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); text-decoration: none; padding: 0.55rem 1.1rem; border: 1px solid var(--border); border-radius: 99px; transition: color 0.2s, border-color 0.2s; }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); }
+  footer { text-align: center; padding: 2rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); border-top: 1px solid var(--border); }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; } .nav-links { display: none; }
+    .hero { padding: 0 1.5rem 4rem; } section { padding: 4rem 1.5rem; }
+    .about-grid, .exp-layout, .proj-grid, .support-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .support-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<nav>
+  <a href="#" class="nav-logo">VGP<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#ai">AI + Tools</a></li>
+    <li><a href="#support">Support</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-status"><span class="status-dot"></span>Programmer Analyst · Cognizant · Open to design roles</div>
+  <h1 class="hero-name">Veeragowri<br><em>prasath S</em></h1>
+  <p class="hero-tagline">UI/UX Designer & Support Analyst — bridging thoughtful design, AI-assisted development, and enterprise-level technical support.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">UI/UX Design</span>
+    <span class="hero-pill">Figma · Canva · Illustrator</span>
+    <span class="hero-pill">L2/L3 Support</span>
+    <span class="hero-pill">.NET · ASP.NET MVC</span>
+    <span class="hero-pill">AI & Data Science</span>
+    <span class="hero-pill">Salem, India</span>
+  </div>
+  <div class="hero-cta-row">
+    <a href="#design" class="btn-primary">View my work</a>
+    <a href="#contact" class="btn-ghost">Get in touch</a>
+  </div>
+</section>
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p class="section-eyebrow">// 01 — ABOUT</p>
+      <h2 class="section-title">Designer. Analyst.<br>Problem solver.</h2>
+      <p>I'm <strong>Veeragowriprasath S</strong>, a UI/UX Designer and Programmer Analyst based in Salem, India. I graduated with a <strong>B.Tech in Artificial Intelligence & Data Science</strong> from SNS College of Engineering, Coimbatore (CGPA: 8.88).</p>
+      <p>Currently at <strong>Cognizant Technology Solutions</strong> as a Programmer Analyst — providing L2/L3 support for 30+ enterprise applications and building .NET solutions. Before that, I designed mobile and web screens as a UI/UX intern at <strong>SNS Square</strong>.</p>
+      <p>My interests sit at the intersection of design, data, and intelligent systems — and I bring all three into everything I build.</p>
+      <div class="achievements-strip">
+        <div class="ach-item"><span class="ach-icon">📄</span><span class="ach-text"><strong>Published research paper</strong> — Psychotherapist app under UGC care</span></div>
+        <div class="ach-item"><span class="ach-icon">🏆</span><span class="ach-text"><strong>Winner</strong> — National Level Startup Pitching Competition</span></div>
+        <div class="ach-item"><span class="ach-icon">🎓</span><span class="ach-text"><strong>Host</strong> — MIT Workshop, ML Hackathons & Bootcamps</span></div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.1s">
+      <div class="skills-grid">
+        <div class="skill-chip"><span class="chip-label">Figma</span>UI/UX Design</div>
+        <div class="skill-chip"><span class="chip-label">Canva</span>Poster & Brand</div>
+        <div class="skill-chip"><span class="chip-label">Illustrator</span>Vector Design</div>
+        <div class="skill-chip"><span class="chip-label">Creatie</span>Design Tool</div>
+        <div class="skill-chip"><span class="chip-label">Power BI</span>Data Visualization</div>
+        <div class="skill-chip"><span class="chip-label">MS Excel</span>Data Analysis</div>
+        <div class="skill-chip"><span class="chip-label">C# · ASP.NET MVC</span>Development</div>
+        <div class="skill-chip"><span class="chip-label">Python · HTML/CSS</span>Programming</div>
+        <div class="skill-chip"><span class="chip-label">SQL Server</span>Database</div>
+        <div class="skill-chip"><span class="chip-label">VS Code</span>IDE</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="design">
+  <p class="section-eyebrow reveal">// 02 — DESIGN WORK</p>
+  <h2 class="section-title reveal">Figma, Canva &<br>visual thinking.</h2>
+  <p class="section-desc reveal">Mobile and web screens across multiple applications — designed at SNS Square with full user flows, wireframes, and high-fidelity prototypes.</p>
+  <div class="project-grid">
+    <div class="project-card reveal">
+      <div class="card-thumb thumb-1"><div class="thumb-label"><span class="thumb-icon">📱</span><span class="thumb-tool">FIGMA</span></div></div>
+      <div class="card-body"><div class="card-tags"><span class="tag">Mobile UI</span><span class="tag">Prototype</span></div><p class="card-title">Multi-app Mobile Screens</p><p class="card-desc">Designed diverse mobile screens for multiple client applications — onboarding, dashboards, and core user flows.</p></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="card-thumb thumb-2"><div class="thumb-label"><span class="thumb-icon">🌐</span><span class="thumb-tool">FIGMA</span></div></div>
+      <div class="card-body"><div class="card-tags"><span class="tag">Web UI</span><span class="tag">Wireframes</span></div><p class="card-title">Web Application Screens</p><p class="card-desc">Crafted responsive web UI designs — navigation, forms, data tables, and empty states with component-level thinking.</p></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="card-thumb thumb-3"><div class="thumb-label"><span class="thumb-icon">🧠</span><span class="thumb-tool">FIGMA</span></div></div>
+      <div class="card-body"><div class="card-tags"><span class="tag">UX Research</span><span class="tag">User Flow</span></div><p class="card-title">Psychotherapist App — UI</p><p class="card-desc">Designed the UI for an emotion recognition mobile app — conversation screens and intuitive data visualization dashboards.</p></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="card-thumb thumb-4"><div class="thumb-label"><span class="thumb-icon">🎨</span><span class="thumb-tool">CANVA</span></div></div>
+      <div class="card-body"><div class="card-tags"><span class="tag tag-pink">Poster</span><span class="tag tag-pink">Print</span></div><p class="card-title">Event & Workshop Posters</p><p class="card-desc">Designed promotional materials for MIT Workshop, ML Hackathons, and Bootcamps — print-ready and digital formats.</p></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="card-thumb thumb-5"><div class="thumb-label"><span class="thumb-icon">📊</span><span class="thumb-tool">POWER BI</span></div></div>
+      <div class="card-body"><div class="card-tags"><span class="tag tag-blue">Data Viz</span><span class="tag tag-blue">Dashboard</span></div><p class="card-title">Emotional Insights Dashboard</p><p class="card-desc">Built Power BI visualizations for the Psychotherapist project — surfacing emotional patterns to aid decision-making.</p></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+    
+  </div>
+</section>
+<section id="experience">
+  <p class="section-eyebrow reveal">// 03 — EXPERIENCE & EDUCATION</p>
+  <h2 class="section-title reveal">Where I've worked<br>& learned.</h2>
+  <p class="section-desc reveal">From design intern to full-time programmer analyst — plus a B.Tech in AI & Data Science.</p>
+  <div class="exp-layout">
+    <div class="reveal">
+      <p class="exp-col-label">WORK EXPERIENCE</p>
+      <div class="exp-item">
+        <div class="exp-dot current"></div>
+        <p class="exp-period">JUL 2025 — PRESENT</p>
+        <p class="exp-role">Programmer Analyst</p>
+        <p class="exp-org current-org">Cognizant Technology Solutions</p>
+        <ul class="exp-bullets">
+          <li class="cb">L2/L3 support for 30+ enterprise applications — incident resolution, RCA, and SLA adherence</li>
+          <li class="cb">Developing and maintaining apps using C#, ASP.NET MVC, .NET, and SQL Server</li>
+          <li class="cb">Collaborating with cross-functional teams to troubleshoot and optimize performance</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <p class="exp-period">JAN 2025 — JUN 2025</p>
+        <p class="exp-role">Intern — .NET Developer</p>
+        <p class="exp-org">Cognizant Technology Solutions</p>
+        <ul class="exp-bullets">
+          <li>Hands-on exposure to .NET technologies and application support</li>
+          <li>Development and maintenance using C#, ASP.NET, and SQL Server</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <p class="exp-period">JUL 2024 — JAN 2025</p>
+        <p class="exp-role">UI/UX Designer Intern</p>
+        <p class="exp-org">SNS Square</p>
+        <ul class="exp-bullets">
+          <li>Designed mobile and web screens for multiple real-world applications</li>
+          <li>Delivered wireframes, high-fidelity mockups, and interactive Figma prototypes</li>
+        </ul>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.12s">
+      <p class="exp-col-label">EDUCATION</p>
+      <div class="exp-item">
+        <div class="exp-dot edu"></div>
+        <p class="exp-period">2021 — 2025</p>
+        <p class="exp-role">B.Tech — AI & Data Science</p>
+        <p class="exp-org edu-org">SNS College of Engineering, Coimbatore</p>
+        <p class="exp-desc">Artificial Intelligence and Data Science — machine learning, data analytics, intelligent systems, and full-stack development.</p>
+        <span class="badge-inline">CGPA — 8.88 / 10</span>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot edu"></div>
+        <p class="exp-period">2020 — 2021</p>
+        <p class="exp-role">HSC — JVMHSS</p>
+        <p class="exp-org edu-org">Higher Secondary</p>
+        <span class="badge-inline badge-pink">91.4%</span>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot edu"></div>
+        <p class="exp-period">2018 — 2019</p>
+        <p class="exp-role">SSLC — JVMHSS</p>
+        <p class="exp-org edu-org">Secondary School</p>
+        <span class="badge-inline badge-pink">88.2%</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="projects">
+  <p class="section-eyebrow reveal">// 04 — PROJECTS</p>
+  <h2 class="section-title reveal">Things I've built.</h2>
+  <p class="section-desc reveal">Real projects combining AI, design, and full-stack development.</p>
+  <div class="proj-grid">
+    <div class="proj-card reveal">
+      <p class="proj-date">APR 2024</p>
+      <div class="card-tags" style="margin-bottom:8px;"><span class="tag">Machine Learning</span><span class="tag">Python</span><span class="tag tag-blue">Power BI</span></div>
+      <p class="proj-title">Psychotherapist — Emotion Recognition App</p>
+      <p class="proj-desc">Created a mobile app for emotion recognition through conversations, utilizing UI design, Python packages, and Power BI for visualizing emotional data insights. Research published under UGC care.</p>
+    </div>
+    <div class="proj-card reveal">
+      <p class="proj-date">MAR 2025</p>
+      <div class="card-tags" style="margin-bottom:8px;"><span class="tag">.NET MVC</span><span class="tag">REST API</span><span class="tag tag-blue">SQL Server</span></div>
+      <p class="proj-title">LWMS — Warehouse Management System</p>
+      <p class="proj-desc">Developed a Warehouse Management System using .NET, ASP.NET MVC, and REST APIs to manage inventory, orders, and warehouse operations with secure API integration.</p>
+    </div>
+  </div>
+</section>
+<section id="ai">
+  <p class="section-eyebrow reveal">// 05 — AI + VIBE CODING</p>
+  <h2 class="section-title reveal">Building with AI,<br>honestly.</h2>
+  <p class="section-desc reveal">I use AI tools to build real things — and I document my prompts, process, and what I actually learned.</p>
+  <div class="tools-row reveal">
+    <div class="tool-card"><p class="tool-name">Cursor</p><p class="tool-use">AI code editor</p><div class="tool-bar-bg"><div class="tool-bar-fill" style="width:85%"></div></div><p class="tool-score">Primary · 85%</p></div>
+    <div class="tool-card"><p class="tool-name">Bolt.new</p><p class="tool-use">Full-stack vibe</p><div class="tool-bar-bg"><div class="tool-bar-fill" style="width:70%"></div></div><p class="tool-score">Prototyping · 70%</p></div>
+    <div class="tool-card"><p class="tool-name">v0 by Vercel</p><p class="tool-use">UI generation</p><div class="tool-bar-bg"><div class="tool-bar-fill" style="width:65%"></div></div><p class="tool-score">UI first · 65%</p></div>
+    <div class="tool-card"><p class="tool-name">Claude / GPT</p><p class="tool-use">Prompt engineering</p><div class="tool-bar-bg"><div class="tool-bar-fill" style="width:90%"></div></div><p class="tool-score">Daily use · 90%</p></div>
+    <div class="tool-card"><p class="tool-name">Windsurf</p><p class="tool-use">Agentic coding</p><div class="tool-bar-bg"><div class="tool-bar-fill" style="width:50%"></div></div><p class="tool-score">Exploring · 50%</p></div>
+  </div>
+</section>
+<section id="support">
+  <p class="section-eyebrow reveal">// 06 — TECHNICAL SUPPORT</p>
+  <h2 class="section-title reveal">L2/L3 support &<br>incident management.</h2>
+  <p class="section-desc reveal">Enterprise-scale support across 30+ applications — from triage to root cause analysis and SLA-driven resolution.</p>
+  <div class="support-layout">
+    <div class="ticket-flow reveal">
+      <div class="ticket-step">
+        <div class="step-circle">L1</div>
+        <div class="step-body"><p class="step-title">First contact & triage</p><p class="step-desc">Issue logged, categorized by severity, initial resolution attempted using known fixes and runbooks.</p></div>
+      </div>
+      <div class="ticket-step">
+        <div class="step-circle active">L2</div>
+        <div class="step-body"><p class="step-title">Deep investigation</p><p class="step-desc">Technical analysis of logs, configs, and application behaviour across 30+ enterprise apps.</p></div>
+      </div>
+      <div class="ticket-step">
+        <div class="step-circle active">L3</div>
+        <div class="step-body"><p class="step-title">Engineering escalation</p><p class="step-desc">Critical issues escalated with documented RCA. Cross-functional collaboration to resolve at source.</p></div>
+      </div>
+      <div class="ticket-step">
+        <div class="step-circle">RCA</div>
+        <div class="step-body"><p class="step-title">Root cause & prevention</p><p class="step-desc">Fix validated, KB article written, monitoring improved. SLA adherence tracked throughout.</p></div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.1s">
+      <div class="support-stats">
+        <div class="stat-card"><p class="stat-value">30+</p><p class="stat-label">ENTERPRISE APPS</p><p class="stat-desc">Applications supported across L2/L3 at Cognizant</p></div>
+        <div class="stat-card"><p class="stat-value">L2/L3</p><p class="stat-label">SUPPORT LEVEL</p><p class="stat-desc">Incident resolution, RCA, and SLA adherence</p></div>
+        <div class="stat-card"><p class="stat-value">RCA</p><p class="stat-label">ROOT CAUSE ANALYSIS</p><p class="stat-desc">Structured documentation for every critical incident</p></div>
+        <div class="stat-card"><p class="stat-value">SLA</p><p class="stat-label">SLA-DRIVEN</p><p class="stat-desc">Strict adherence to service level agreements</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="contact">
+  <div class="contact-inner reveal">
+    <p class="section-eyebrow" style="justify-content:center;display:flex;">// 07 — CONTACT</p>
+    <h2 class="section-title">Let's build<br>something together.</h2>
+    <p class="section-desc" style="margin:1rem auto 0;text-align:center;">Open to UI/UX design roles, support analyst positions, and anything at the intersection of design and technology.</p>
+    <div class="contact-links">
+      <a href="mailto:veeragowriprasath.work@gmail.com" class="contact-link">✉ Gmail</a>
+      <a href="https://www.linkedin.com/in/vgp-s" target="_blank" class="contact-link">in LinkedIn</a>
+      <a href="https://github.com/Vgprasath" target="_blank" class="contact-link">GitHub</a>
+      <a href="https://www.instagram.com/_vgp__/" target="_blank" class="contact-link">Instagram</a>
+      
+    </div>
+  </div>
+</section>
+<footer>Built with AI tools · Designed with intention · © 2026 Veeragowriprasath S</footer>
+<script>
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => { cursor.style.left = e.clientX+'px'; cursor.style.top = e.clientY+'px'; });
+  document.querySelectorAll('a,button,.project-card,.tool-card,.proj-card,.stat-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
+  });
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e,i) => { if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),i*55); });
+  }, {threshold:0.08});
+  reveals.forEach(el => obs.observe(el));
+  const bars = document.querySelectorAll('.tool-bar-fill');
+  const widths = Array.from(bars).map(b=>b.style.width);
+  bars.forEach(b=>b.style.width='0');
+  const bObs = new IntersectionObserver(entries => {
+    if(entries[0].isIntersecting){ bars.forEach((b,i)=>setTimeout(()=>{b.style.transition='width 0.8s ease';b.style.width=widths[i];},i*100)); bObs.disconnect(); }
+  },{threshold:0.3});
+  const tr = document.querySelector('.tools-row');
+  if(tr) bObs.observe(tr);
+</script>
+</body>
+</html>
