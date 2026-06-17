@@ -10,7 +10,7 @@
   :root {
     --bg: #0b0b0f; --bg2: #111118; --bg3: #18181f; --surface: #1e1e28;
     --border: rgba(255,255,255,0.07); --border-hover: rgba(255,255,255,0.16);
-    --text: #f0ede6; --muted: #7c7b8a;
+    --text: #f0ede6; --muted: #b0afc0;
     --accent: #c8f06e; --accent2: #6eaaf0; --accent3: #f06ec8;
     --tag-bg: rgba(200,240,110,0.1); --tag-color: #c8f06e;
     --font-display: 'Syne', sans-serif; --font-body: 'Lora', serif; --font-mono: 'DM Mono', monospace;
@@ -49,7 +49,7 @@
   .section-desc { color: var(--muted); font-size: 1rem; max-width: 540px; font-style: italic; margin-bottom: 3rem; }
   #about { background: var(--bg2); }
   .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: start; }
-  .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.8; }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.8; font-size: 0.97rem; font-weight: 400; }
   .about-text p strong { color: var(--text); font-family: var(--font-display); font-weight: 600; }
   .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .skill-chip { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); transition: border-color 0.2s, color 0.2s; }
@@ -79,7 +79,7 @@
   .tag-blue { background: rgba(110,170,240,0.1); color: var(--accent2); }
   .tag-pink { background: rgba(240,110,200,0.1); color: var(--accent3); }
   .card-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; margin-bottom: 5px; }
-  .card-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+  .card-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; font-weight: 400; }
   #experience { background: var(--bg2); }
   .exp-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
   .exp-col-label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; }
@@ -94,9 +94,9 @@
   .exp-org { font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent2); margin-bottom: 8px; }
   .exp-org.current-org { color: var(--accent); }
   .exp-org.edu-org { color: var(--accent3); }
-  .exp-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+  .exp-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; font-weight: 400; }
   .exp-bullets { list-style: none; margin-top: 6px; display: flex; flex-direction: column; gap: 5px; }
-  .exp-bullets li { font-size: 0.82rem; color: var(--muted); line-height: 1.5; padding-left: 14px; position: relative; }
+  .exp-bullets li { font-size: 0.88rem; color: var(--muted); line-height: 1.6; padding-left: 14px; position: relative; font-weight: 400; }
   .exp-bullets li::before { content: '->'; position: absolute; left: 0; color: var(--accent2); font-size: 0.65rem; top: 4px; }
   .exp-bullets li.cb::before { color: var(--accent); }
   .badge-inline { display: inline-block; margin-top: 8px; font-family: var(--font-mono); font-size: 0.68rem; padding: 3px 10px; border-radius: 99px; background: rgba(200,240,110,0.1); color: var(--accent); border: 1px solid rgba(200,240,110,0.2); }
@@ -107,7 +107,7 @@
   .proj-card:hover { border-color: var(--border-hover); border-left-color: var(--accent); transform: translateY(-3px); }
   .proj-date { font-family: var(--font-mono); font-size: 0.67rem; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.06em; }
   .proj-title { font-family: var(--font-display); font-weight: 600; font-size: 1rem; margin-bottom: 6px; }
-  .proj-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+  .proj-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; font-weight: 400; }
   #ai { background: var(--bg2); }
   .tools-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
   .tool-card { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem; transition: border-color 0.2s; }
@@ -405,3 +405,4 @@
 </script>
 </body>
 </html>
+
